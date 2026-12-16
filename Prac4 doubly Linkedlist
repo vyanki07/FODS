@@ -1,0 +1,155 @@
+4. Implement polynomial using Doubly Linked List and perform Addition/
+Multiplication of Polynomials
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int coeff, exp;
+    Node *prev, *next;
+};
+
+Node* createNode(int c, int e) {
+    Node* temp = new Node;
+    temp->coeff = c;
+    temp->exp = e;
+    temp->prev = temp->next = NULL;
+    return temp;
+}
+
+void insert(Node*& head, int c, int e) {
+    if (c == 0) return;
+
+    Node* temp = createNode(c, e);
+
+    if (head == NULL) {
+        head = temp;
+        return;
+    }
+
+    Node* p = head;
+
+    while (p->next != NULL)
+        p = p->next;
+
+    p->next = temp;
+    temp->prev = p;
+}
+
+void display(Node* head) {
+    while (head != NULL) {
+        cout << head->coeff << "x^" << head->exp;
+
+        if (head->next != NULL)
+            cout << " + ";
+
+        head = head->next;
+    }
+    cout << endl;
+}
+
+Node* add(Node* p, Node* q) {
+    Node* result = NULL;
+
+    while (p != NULL && q != NULL) {
+        if (p->exp == q->exp) {
+            insert(result, p->coeff + q->coeff, p->exp);
+            p = p->next;
+            q = q->next;
+        }
+        else if (p->exp > q->exp) {
+            insert(result, p->coeff, p->exp);
+            p = p->next;
+        }
+        else {
+            insert(result, q->coeff, q->exp);
+            q = q->next;
+        }
+    }
+
+    while (p != NULL) {
+        insert(result, p->coeff, p->exp);
+        p = p->next;
+    }
+
+    while (q != NULL) {
+        insert(result, q->coeff, q->exp);
+        q = q->next;
+    }
+
+    return result;
+}
+
+Node* multiply(Node* p, Node* q) {
+    Node* result = NULL;
+
+    for (Node* a = p; a != NULL; a = a->next) {
+        for (Node* b = q; b != NULL; b = b->next) {
+
+            int c = a->coeff * b->coeff;
+            int e = a->exp + b->exp;
+
+            Node* r = result;
+
+            while (r != NULL && r->exp != e)
+                r = r->next;
+
+            if (r != NULL)
+                r->coeff += c;
+            else
+                insert(result, c, e);
+        }
+    }
+
+    // Sort result in descending exponent order
+    for (Node* a = result; a != NULL; a = a->next) {
+        for (Node* b = a->next; b != NULL; b = b->next) {
+            if (a->exp < b->exp) {
+                swap(a->coeff, b->coeff);
+                swap(a->exp, b->exp);
+            }
+        }
+    }
+
+    return result;
+}
+
+int main() {
+    Node *p1 = NULL, *p2 = NULL;
+    Node *sum, *product;
+    int n, c, e;
+
+    cout << "Enter number of terms in first polynomial: ";
+    cin >> n;
+
+    cout << "Enter coefficient and exponent:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> c >> e;
+        insert(p1, c, e);
+    }
+
+    cout << "Enter number of terms in second polynomial: ";
+    cin >> n;
+
+    cout << "Enter coefficient and exponent:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> c >> e;
+        insert(p2, c, e);
+    }
+
+    cout << "\nFirst Polynomial: ";
+    display(p1);
+
+    cout << "Second Polynomial: ";
+    display(p2);
+
+    sum = add(p1, p2);
+    cout << "\nAddition: ";
+    display(sum);
+
+    product = multiply(p1, p2);
+    cout << "Multiplication: ";
+    display(product);
+
+    return 0;
+}
