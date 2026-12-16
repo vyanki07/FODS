@@ -1,0 +1,145 @@
+1. Write a program to manage person records stored in a file by implementing Create,
+Read, Update and Delete [CRUD] operations. Each record should contain the
+following fields: Name, Email, and Mobile Number.
+
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class Person {
+public:
+    string name, email, mobile;
+
+    void input() {
+        cout << "Enter Name: ";
+        cin >> name;
+        cout << "Enter Email: ";
+        cin >> email;
+        cout << "Enter Mobile Number: ";
+        cin >> mobile;
+    }
+
+    void display() {
+        cout << "\nName: " << name;
+        cout << "\nEmail: " << email;
+        cout << "\nMobile: " << mobile << endl;
+    }
+};
+
+void createRecord() {
+    Person p;
+    ofstream file("person.txt", ios::app);
+
+    p.input();
+    file << p.name << " " << p.email << " "
+         << p.mobile << endl;
+
+    file.close();
+    cout << "\nRecord Created Successfully!\n";
+}
+
+void readRecords() {
+    Person p;
+    ifstream file("person.txt");
+
+    while (file >> p.name >> p.email >> p.mobile) {
+        p.display();
+    }
+
+    file.close();
+}
+
+void updateRecord() {
+    Person p;
+    string searchName;
+    bool found = false;
+
+    cout << "Enter Name to Update: ";
+    cin >> searchName;
+
+    ifstream file("person.txt");
+    ofstream temp("temp.txt");
+
+    while (file >> p.name >> p.email >> p.mobile) {
+        if (p.name == searchName) {
+            cout << "Enter New Details:\n";
+            p.input();
+            found = true;
+        }
+
+        temp << p.name << " " << p.email << " "
+             << p.mobile << endl;
+    }
+
+    file.close();
+    temp.close();
+
+    remove("person.txt");
+    rename("temp.txt", "person.txt");
+
+    if (found)
+        cout << "Record Updated Successfully!\n";
+    else
+        cout << "Record Not Found!\n";
+}
+
+void deleteRecord() {
+    Person p;
+    string searchName;
+    bool found = false;
+
+    cout << "Enter Name to Delete: ";
+    cin >> searchName;
+
+    ifstream file("person.txt");
+    ofstream temp("temp.txt");
+
+    while (file >> p.name >> p.email >> p.mobile) {
+        if (p.name == searchName) {
+            found = true;
+            continue;
+        }
+
+        temp << p.name << " " << p.email << " "
+             << p.mobile << endl;
+    }
+
+    file.close();
+    temp.close();
+
+    remove("person.txt");
+    rename("temp.txt", "person.txt");
+
+    if (found)
+        cout << "Record Deleted Successfully!\n";
+    else
+        cout << "Record Not Found!\n";
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n--- PERSON RECORD MANAGEMENT ---";
+        cout << "\n1. Create Record";
+        cout << "\n2. Read Records";
+        cout << "\n3. Update Record";
+        cout << "\n4. Delete Record";
+        cout << "\n5. Exit";
+        cout << "\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: createRecord(); break;
+            case 2: readRecords(); break;
+            case 3: updateRecord(); break;
+            case 4: deleteRecord(); break;
+            case 5: cout << "Exiting Program...\n"; break;
+            default: cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
