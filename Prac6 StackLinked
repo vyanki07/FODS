@@ -1,0 +1,181 @@
+(A) Stack Using Array
+
+
+#include <iostream>
+using namespace std;
+
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+void push() {
+    int value;
+
+    if (top == MAX - 1) {
+        cout << "\nStack is Full (Overflow)!";
+    }
+    else {
+        cout << "Enter element: ";
+        cin >> value;
+
+        stack[++top] = value;
+        cout << "Element pushed!";
+    }
+}
+
+void pop() {
+    if (top == -1) {
+        cout << "\nStack is Empty (Underflow)!";
+    }
+    else {
+        cout << "\nPopped element: " << stack[top--];
+    }
+}
+
+void check() {
+    if (top == -1)
+        cout << "\nStack is Empty!";
+    else if (top == MAX - 1)
+        cout << "\nStack is Full!";
+    else
+        cout << "\nStack is Neither Empty nor Full!";
+}
+
+void display() {
+    if (top == -1) {
+        cout << "\nStack is Empty!";
+    }
+    else {
+        cout << "\nStack elements:\n";
+        for (int i = top; i >= 0; i--)
+            cout << stack[i] << endl;
+    }
+}
+
+int main() {
+    int ch;
+
+    do {
+        cout << "\n\n--- STACK USING ARRAY ---";
+        cout << "\n1. Push";
+        cout << "\n2. Pop";
+        cout << "\n3. Check Empty/Full";
+        cout << "\n4. Display";
+        cout << "\n5. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch) {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: check(); break;
+            case 4: display(); break;
+            case 5: cout << "Exiting..."; break;
+            default: cout << "Invalid Choice!";
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
+
+(B) Stack Using Linked List
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+Node* top = NULL;
+
+// Push Operation
+void push() {
+    int value;
+
+    cout << "Enter element: ";
+    cin >> value;
+
+    Node* newNode = new Node;
+
+    newNode->data = value;
+    newNode->next = top;
+    top = newNode;
+
+    cout << "Element pushed successfully!";
+}
+
+// Pop Operation
+void pop() {
+    if (top == NULL) {
+        cout << "\nStack is Empty (Underflow)!";
+    }
+    else {
+        Node* temp = top;
+
+        cout << "\nPopped element: " << top->data;
+
+        top = top->next;
+        delete temp;
+    }
+}
+
+// Check Empty/Full
+void check() {
+    if (top == NULL)
+        cout << "\nStack is Empty!";
+    else
+        cout << "\nStack is Not Empty!";
+
+    cout << "\nStack is Full only when memory allocation fails.";
+}
+
+// Display Operation
+void display() {
+    if (top == NULL) {
+        cout << "\nStack is Empty!";
+    }
+    else {
+        Node* temp = top;
+
+        cout << "\nStack elements:\n";
+
+        while (temp != NULL) {
+            cout << temp->data << endl;
+            temp = temp->next;
+        }
+    }
+}
+
+int main() {
+    int ch;
+
+    do {
+        cout << "\n\n--- STACK USING LINKED LIST ---";
+        cout << "\n1. Push";
+        cout << "\n2. Pop";
+        cout << "\n3. Check Empty/Full";
+        cout << "\n4. Display";
+        cout << "\n5. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch) {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: check(); break;
+            case 4: display(); break;
+            case 5: cout << "Exiting..."; break;
+            default: cout << "Invalid Choice!";
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
