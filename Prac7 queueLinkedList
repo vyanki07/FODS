@@ -1,0 +1,210 @@
+7. Write a program to implement Queue using array and Linked List
+1.Enqueue
+2. Dequeue
+3. report empty/full
+4. display
+
+(A) Queue Using Array
+
+
+#include <iostream>
+using namespace std;
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+// Enqueue Operation
+void enqueue() {
+    int value;
+
+    if (rear == MAX - 1) {
+        cout << "\nQueue is Full (Overflow)!";
+    }
+    else {
+        cout << "Enter element: ";
+        cin >> value;
+
+        if (front == -1)
+            front = 0;
+
+        queue[++rear] = value;
+
+        cout << "Element inserted successfully!";
+    }
+}
+
+// Dequeue Operation
+void dequeue() {
+    if (front == -1 || front > rear) {
+        cout << "\nQueue is Empty (Underflow)!";
+    }
+    else {
+        cout << "\nDeleted element: " << queue[front++];
+
+        if (front > rear)
+            front = rear = -1;
+    }
+}
+
+// Check Empty/Full
+void check() {
+    if (front == -1)
+        cout << "\nQueue is Empty!";
+    else if (rear == MAX - 1)
+        cout << "\nQueue is Full!";
+    else
+        cout << "\nQueue is Neither Empty nor Full!";
+}
+
+// Display Operation
+void display() {
+    if (front == -1) {
+        cout << "\nQueue is Empty!";
+    }
+    else {
+        cout << "\nQueue elements: ";
+
+        for (int i = front; i <= rear; i++)
+            cout << queue[i] << " ";
+    }
+}
+
+int main() {
+    int ch;
+
+    do {
+        cout << "\n\n--- QUEUE USING ARRAY ---";
+        cout << "\n1. Enqueue";
+        cout << "\n2. Dequeue";
+        cout << "\n3. Check Empty/Full";
+        cout << "\n4. Display";
+        cout << "\n5. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch) {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3: check(); break;
+            case 4: display(); break;
+            case 5: cout << "Exiting..."; break;
+            default: cout << "Invalid Choice!";
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
+
+(B) Queue Using Linked List
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+Node *front = NULL, *rear = NULL;
+
+// Enqueue Operation
+void enqueue() {
+    int value;
+
+    cout << "Enter element: ";
+    cin >> value;
+
+    Node* newNode = new Node;
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (rear == NULL) {
+        front = rear = newNode;
+    }
+    else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+
+    cout << "Element inserted successfully!";
+}
+
+// Dequeue Operation
+void dequeue() {
+    if (front == NULL) {
+        cout << "\nQueue is Empty (Underflow)!";
+    }
+    else {
+        Node* temp = front;
+
+        cout << "\nDeleted element: " << front->data;
+
+        front = front->next;
+
+        if (front == NULL)
+            rear = NULL;
+
+        delete temp;
+    }
+}
+
+// Check Empty/Full
+void check() {
+    if (front == NULL)
+        cout << "\nQueue is Empty!";
+    else
+        cout << "\nQueue is Not Empty!";
+
+    cout << "\nQueue is Full only when memory allocation fails.";
+}
+
+// Display Operation
+void display() {
+    if (front == NULL) {
+        cout << "\nQueue is Empty!";
+    }
+    else {
+        Node* temp = front;
+
+        cout << "\nQueue elements: ";
+
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+    }
+}
+
+int main() {
+    int ch;
+
+    do {
+        cout << "\n\n--- QUEUE USING LINKED LIST ---";
+        cout << "\n1. Enqueue";
+        cout << "\n2. Dequeue";
+        cout << "\n3. Check Empty/Full";
+        cout << "\n4. Display";
+        cout << "\n5. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch) {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3: check(); break;
+            case 4: display(); break;
+            case 5: cout << "Exiting..."; break;
+            default: cout << "Invalid Choice!";
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
