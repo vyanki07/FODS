@@ -1,0 +1,95 @@
+5. Perform implementation of STACK using array
+a. Push an element on to stack
+b. Pop an element
+c. Demonstrate overflow simulations on stack
+d. Display stack 
+
+#include <iostream>
+using namespace std;
+
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+// Push Operation
+void push() {
+    int value;
+
+    if (top == MAX - 1) {
+        cout << "\nStack Overflow!";
+    }
+    else {
+        cout << "Enter element: ";
+        cin >> value;
+
+        top++;
+        stack[top] = value;
+
+        cout << "Element pushed successfully!";
+    }
+}
+
+// Pop Operation
+void pop() {
+    if (top == -1) {
+        cout << "\nStack Underflow!";
+    }
+    else {
+        cout << "\nDeleted element: " << stack[top];
+        top--;
+    }
+}
+
+// Display Operation
+void display() {
+    if (top == -1) {
+        cout << "\nStack is Empty!";
+    }
+    else {
+        cout << "\nStack elements:\n";
+
+        for (int i = top; i >= 0; i--) {
+            cout << stack[i] << endl;
+        }
+    }
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n\n--- STACK OPERATIONS ---";
+        cout << "\n1. Push";
+        cout << "\n2. Pop";
+        cout << "\n3. Display";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                cout << "\nExiting...";
+                break;
+
+            default:
+                cout << "\nInvalid Choice!";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
